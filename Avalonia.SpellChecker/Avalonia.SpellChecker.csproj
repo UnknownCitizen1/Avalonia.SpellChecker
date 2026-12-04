@@ -3,6 +3,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+		<RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
 		<PackageId>GHSoftware.Avalonia.SpellChecker</PackageId>
 		<Version>0.3.0</Version>
 		<Authors>Gustavo Augusto Hennig</Authors>
