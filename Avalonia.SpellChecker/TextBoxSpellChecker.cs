@@ -277,7 +277,8 @@ namespace Avalonia.SpellChecker
             this.suggestion = suggestion;
         }
 
-        public event EventHandler? CanExecuteChanged;
+        // CanExecute never changes, so subscribers are ignored.
+        public event EventHandler? CanExecuteChanged { add { } remove { } }
 
         public bool CanExecute(object? parameter)
         {
@@ -301,7 +302,8 @@ namespace Avalonia.SpellChecker
             this.execute = execute ?? throw new ArgumentNullException(nameof(execute));
         }
 
-        public event EventHandler? CanExecuteChanged;
+        // CanExecute never changes, so subscribers are ignored.
+        public event EventHandler? CanExecuteChanged { add { } remove { } }
 
         public bool CanExecute(object? parameter)
         {
