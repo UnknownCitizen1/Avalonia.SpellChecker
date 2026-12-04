@@ -16,12 +16,12 @@ namespace Avalonia.SpellChecker;
 public class SpellCheckerTextPresenter : TextPresenter
 {
 
-    private SpellChecker _spellChecker;
-    private List<SpellCheckEntry> _spellCheckResults;
+    private SpellChecker? _spellChecker;
+    private List<SpellCheckEntry> _spellCheckResults = new();
     private readonly List<ValueSpan<TextRunProperties>> _overridesCacheSpellChecking;
     private string? _overridesCacheKey;
     private Size _constraint;
-    public SpellChecker SpellChecker
+    public SpellChecker? SpellChecker
     {
         get { return this._spellChecker; }
         set { this._spellChecker = value; }
@@ -100,7 +100,8 @@ public class SpellCheckerTextPresenter : TextPresenter
             }
         }
 
-        if (PasswordChar == default(char) && Text?.Length > 1)
+        // The spell checker is assigned after the template is applied. Until then, nothing is cached.
+        if (_spellChecker != null && PasswordChar == default(char) && Text?.Length > 1)
         {
             List<ValueSpan<TextRunProperties>> overrides = _overridesCacheSpellChecking;
 
@@ -184,7 +185,7 @@ public class SpellCheckerTextPresenter : TextPresenter
     public IEnumerable<SpellCheckSuggestion>? GetSuggestionsAt(Point point, out string? mispelledWord)
     {
         mispelledWord = null;
-        if (_spellCheckResults == null)
+        if (_spellChecker == null)
         {
             return null;
         }

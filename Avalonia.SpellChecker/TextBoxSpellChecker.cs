@@ -169,7 +169,7 @@ namespace Avalonia.SpellChecker
                 return;
             }
 
-            var suggestions = textPresenter.GetSuggestionsAt(point, out string mispelledWord);
+            var suggestions = textPresenter.GetSuggestionsAt(point, out string? mispelledWord);
 
             if (!string.IsNullOrEmpty(mispelledWord))
             {
@@ -253,7 +253,7 @@ namespace Avalonia.SpellChecker
         {
             var textPresenter = textBox.GetVisualDescendants().OfType<Avalonia.SpellChecker.SpellCheckerTextPresenter>().FirstOrDefault();
 
-            if (textPresenter is null)
+            if (textPresenter?.SpellChecker is null)
             {
                 return;
             }
