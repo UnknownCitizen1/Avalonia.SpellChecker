@@ -4,6 +4,6 @@
     {
         public int Start { get; set; }
         public int Length { get; set; }
-        public string Word { get; set; }
+        public required string Word{ get; set; }
     }
 }

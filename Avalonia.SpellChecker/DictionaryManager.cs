@@ -145,7 +145,13 @@ namespace Avalonia.SpellChecker
 
         internal void AddCustomWord(string misspelledWord)
         {
-            customDictionary.Add(misspelledWord, spellCheckerConfig.EnabledLanguages.FirstOrDefault());
+            var firstLanguage = spellCheckerConfig.EnabledLanguages.FirstOrDefault();
+            if (firstLanguage is null)
+            {
+                return;
+            }
+
+            customDictionary.Add(misspelledWord, firstLanguage);
             foreach (var language in spellCheckerConfig.EnabledLanguages)
             {
                 wordCheckCache.TryRemove((language, misspelledWord), out _);

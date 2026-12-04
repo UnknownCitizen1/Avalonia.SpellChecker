@@ -310,7 +310,10 @@ namespace Avalonia.SpellChecker
 
         public void Execute(object? parameter)
         {
-            execute((ArgType)parameter, control);
+            if (parameter is ArgType argument)
+            {
+                execute(argument, control);
+            }
         }
     }
 }

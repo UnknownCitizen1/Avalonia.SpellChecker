@@ -53,7 +53,7 @@ namespace Avalonia.SpellChecker
                 return Enumerable.Empty<SpellCheckSuggestion>();
             }
 
-            return dictionaryManager
+            return dictionaryManager!
                 .Suggest(word)
                 .Select(s => new SpellCheckSuggestion
                 {
